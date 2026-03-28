@@ -1,0 +1,8 @@
+node_modules/
+.firebase/
+.claude/
+.next/
+out/
+package-lock.json
+.firebaserc
+firebase.json

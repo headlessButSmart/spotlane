@@ -1,0 +1,11 @@
+{
+  "name": "spotlane",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "npm run dev --workspace=packages/editor",
+    "build": "npm run build --workspace=packages/editor && npm run build --workspace=packages/player",
+    "build:editor": "npm run build --workspace=packages/editor",
+    "build:player": "npm run build --workspace=packages/player"
+  }
+}
