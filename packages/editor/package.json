@@ -3,7 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
+    "predev": "node scripts/sync-player-standalone.js",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-player-standalone.js",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

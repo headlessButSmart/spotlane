@@ -49,7 +49,12 @@ module.exports = [
       filename: 'index.cjs',
       library: { type: 'commonjs2' },
     },
-    // CSS already emitted by the ESM build; skip re-emitting to avoid overwrite race
-    plugins: [],
+    // Each entry in this array runs as its own webpack compiler, so
+    // MiniCssExtractPlugin.loader needs a plugin instance registered here too —
+    // an empty array leaves the loader with nothing to extract into and the
+    // build fails. Written to a throwaway filename: the public CSS export
+    // (package.json "./style") is always dist/index.css, emitted by the ESM
+    // build above; consumers never reference dist/index.cjs.css.
+    plugins: [new MiniCssExtractPlugin({ filename: 'index.cjs.css' })],
   },
 ]
