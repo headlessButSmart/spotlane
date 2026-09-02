@@ -29,7 +29,13 @@ Open the editor at [spotlane.dev](https://spotlane.dev) or run it locally (see [
 3. **Configure each hotspot** — set a label, optional description, target screen (or "End of demo"), color, shape, and size.
 4. **Add screen descriptions** — optionally write markdown descriptions for each screen, positioned top / bottom / left / right.
 5. **Preview** — switch to Preview mode to test the full click-through flow.
-6. **Export** — click **Export .json** to download your demo file.
+6. **Export** — click **Export .json** to download your demo file, or **Export standalone HTML** (see below) to get a file that runs the demo with no hosting and no code.
+
+### 1.5. Sharing a demo with non-developers
+
+`Export .json` is meant for embedding (step 3) — it needs the `@spotlane/player` component to render, so it's not something a teammate can just open.
+
+For sharing a finished demo with people who don't write code — sales, support, a prospect — click **Export standalone HTML** instead. It downloads a single `.html` file with the player and your demo data both inlined. Anyone on Mac or Windows can double-click it and it opens straight in their browser: no install, no server, no internet connection required. Send it over email, Slack, or a shared drive like any other file.
 
 ### 2. Host your demo file
 

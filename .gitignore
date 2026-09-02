@@ -6,3 +6,8 @@ out/
 package-lock.json
 .firebaserc
 firebase.json
+packages/player/dist/
+packages/editor/public/vendor/
+*.tsbuildinfo
+demo-screens/
+exports/

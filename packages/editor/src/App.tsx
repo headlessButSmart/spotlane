@@ -7,6 +7,7 @@ import HotspotEditor from './components/HotspotEditor'
 import PreviewMode from './components/PreviewMode'
 import ScreenEditor from './components/ScreenEditor'
 import { exportDemo, importDemo } from './utils/export'
+import { exportStandaloneHtml } from './utils/exportStandalone'
 
 const createEmptyDemo = (): DemoFile => ({
   version: '1.0',
@@ -127,9 +128,22 @@ export default function App() {
     setSelectedHotspotId(null)
   }, [updateDemo])
 
+  const [exportingStandalone, setExportingStandalone] = useState(false)
+
   const handleExport = () => {
     const updated = { ...demo, meta: { ...demo.meta, updatedAt: Date.now() } }
     exportDemo(updated)
+  }
+
+  const handleExportStandalone = async () => {
+    setExportingStandalone(true)
+    try {
+      await exportStandaloneHtml(demo)
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Could not export standalone HTML')
+    } finally {
+      setExportingStandalone(false)
+    }
   }
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -174,6 +188,12 @@ export default function App() {
           <button className="btn-ghost" onClick={() => importInputRef.current?.click()}>Import</button>
           <input ref={importInputRef} type="file" accept=".json" style={{ display: 'none' }} onChange={handleImport} />
           <button className="btn-primary" onClick={handleExport} disabled={demo.screens.length === 0}>Export .json</button>
+          <button
+            className="btn-outline"
+            onClick={handleExportStandalone}
+            disabled={demo.screens.length === 0 || exportingStandalone}
+            title="Download a single .html file that runs the demo offline — no code, no server, just double-click to open"
+          >{exportingStandalone ? 'Exporting…' : 'Export standalone HTML'}</button>
         </div>
       </header>
 
@@ -311,8 +331,12 @@ export default function App() {
                   <li>Double-click anywhere on the image to place a <strong>hotspot</strong></li>
                   <li>Configure each hotspot: label, description, color, shape, and target screen</li>
                   <li>Use the <strong>Preview</strong> tab to test the full flow</li>
-                  <li>Click <strong>Export .json</strong> to download your demo file</li>
+                  <li>Click <strong>Export .json</strong> to download your demo file for embedding, or <strong>Export standalone HTML</strong> to share a double-click-to-run file with non-developers</li>
                 </ol>
+              </section>
+              <section className="help-section">
+                <h3>&#128196; Standalone HTML — share with anyone, no code</h3>
+                <p>Click <strong>Export standalone HTML</strong> to download a single self-contained <code>.html</code> file. It bundles the player and your demo data together, so it opens and runs the demo directly in a browser on Mac or Windows — no install, no hosting, no internet connection needed. Good for sending a demo to teammates, sales, or a prospect who isn't going to `npm install` anything.</p>
               </section>
               <section className="help-section">
                 <h3>&#9654; Player — embed on your site</h3>

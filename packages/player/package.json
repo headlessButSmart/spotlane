@@ -16,7 +16,8 @@
     "./style": "./dist/index.css"
   },
   "scripts": {
-    "build": "webpack && tsc --emitDeclarationOnly --noEmit false",
+    "build": "webpack && tsc --emitDeclarationOnly --noEmit false && npm run build:standalone",
+    "build:standalone": "webpack --config webpack.standalone.config.js",
     "dev": "webpack --watch"
   },
   "dependencies": {
@@ -31,6 +32,7 @@
     "@types/react-dom": "^18.3.1",
     "css-loader": "^7.1.2",
     "mini-css-extract-plugin": "^2.9.0",
+    "style-loader": "^4.0.0",
     "ts-loader": "^9.5.1",
     "typescript": "^5.5.3",
     "webpack": "^5.93.0",
